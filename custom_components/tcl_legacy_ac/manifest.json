@@ -1,0 +1,15 @@
+{
+  "domain": "tcl_legacy_ac",
+  "name": "TCL Legacy AC (BroadLink 0x4E2E)",
+  "codeowners": [
+    "@dennisvourtsis"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/dennisvourtsis/ha-tcl-legacy-ac",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/dennisvourtsis/ha-tcl-legacy-ac/issues",
+  "requirements": [
+    "broadlink>=0.19.0"
+  ],
+  "version": "0.1.0"
+}
