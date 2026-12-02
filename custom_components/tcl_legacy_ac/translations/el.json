@@ -1,0 +1,17 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "TCL Legacy AC",
+        "description": "Διεύθυνση IP κλιματιστικού TCL με το παλιό wifi module BroadLink (τύπος 0x4E2E, δίκτυο ρύθμισης BroadlinkProv). Κράτησε σταθερή IP στο router.",
+        "data": {"host": "Διεύθυνση IP", "name": "Όνομα"}
+      }
+    },
+    "error": {
+      "cannot_connect": "Καμία συσκευή BroadLink δεν απάντησε σε αυτή τη διεύθυνση.",
+      "unsupported_device": "Η συσκευή BroadLink δεν είναι τύπου 0x4E2E.",
+      "no_response": "Το module απάντησε αλλά το κλιματιστικό δεν έστειλε κατάσταση."
+    },
+    "abort": {"already_configured": "Αυτό το κλιματιστικό έχει ήδη ρυθμιστεί."}
+  }
+}
