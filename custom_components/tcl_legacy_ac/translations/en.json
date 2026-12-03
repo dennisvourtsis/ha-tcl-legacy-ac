@@ -4,7 +4,10 @@
       "user": {
         "title": "TCL Legacy AC",
         "description": "IP address of a TCL air conditioner whose BroadLink Wi-Fi module reports device type 0x4E2E (BroadlinkProv setup hotspot, older Intelligent AC app). Give it a DHCP reservation in your router.",
-        "data": {"host": "IP address", "name": "Name"}
+        "data": {
+          "host": "IP address",
+          "name": "Name"
+        }
       }
     },
     "error": {
@@ -12,6 +15,47 @@
       "unsupported_device": "This BroadLink device is not type 0x4E2E.",
       "no_response": "The module answered but the air conditioner did not return its status."
     },
-    "abort": {"already_configured": "This air conditioner is already configured."}
+    "abort": {
+      "already_configured": "This air conditioner is already configured."
+    }
+  },
+  "entity": {
+    "climate": {
+      "ac": {
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "auto": "Auto",
+              "low": "Low",
+              "medium": "Medium",
+              "high": "High"
+            }
+          }
+        }
+      }
+    },
+    "switch": {
+      "eco": {
+        "name": "Eco"
+      },
+      "turbo": {
+        "name": "Turbo"
+      },
+      "health": {
+        "name": "Health"
+      },
+      "sleep": {
+        "name": "Sleep"
+      },
+      "quiet": {
+        "name": "Quiet"
+      },
+      "display": {
+        "name": "Display"
+      },
+      "beep": {
+        "name": "Beep"
+      }
+    }
   }
 }
