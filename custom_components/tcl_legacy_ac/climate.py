@@ -4,6 +4,10 @@ from __future__ import annotations
 from typing import Any
 
 from homeassistant.components.climate import (
+    SWING_BOTH,
+    SWING_HORIZONTAL,
+    SWING_OFF,
+    SWING_VERTICAL,
     ClimateEntity,
     ClimateEntityFeature,
     HVACMode,
@@ -39,10 +43,13 @@ class TclClimate(CoordinatorEntity[TclCoordinator], ClimateEntity):
     _attr_min_temp = MIN_TEMP
     _attr_max_temp = MAX_TEMP
     _attr_hvac_modes = [HVACMode.OFF, *HA_TO_MODE]
+    _attr_translation_key = "ac"
     _attr_fan_modes = FAN_MODES
+    _attr_swing_modes = [SWING_OFF, SWING_VERTICAL, SWING_HORIZONTAL, SWING_BOTH]
     _attr_supported_features = (
         ClimateEntityFeature.TARGET_TEMPERATURE
         | ClimateEntityFeature.FAN_MODE
+        | ClimateEntityFeature.SWING_MODE
         | ClimateEntityFeature.TURN_ON
         | ClimateEntityFeature.TURN_OFF
     )
@@ -81,9 +88,22 @@ class TclClimate(CoordinatorEntity[TclCoordinator], ClimateEntity):
         return self.coordinator.data.fan if self.coordinator.data else None
 
     @property
+    def swing_mode(self) -> str | None:
+        s = self.coordinator.data
+        if s is None:
+            return None
+        if s.vswing and s.hswing:
+            return SWING_BOTH
+        if s.vswing:
+            return SWING_VERTICAL
+        if s.hswing:
+            return SWING_HORIZONTAL
+        return SWING_OFF
+
+    @property
     def extra_state_attributes(self) -> dict[str, Any]:
         s = self.coordinator.data
-        return {"raw_status": s.raw, "eco": s.eco, "turbo": s.turbo} if s else {}
+        return {"raw_status": s.raw} if s else {}
 
     async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
         if hvac_mode == HVACMode.OFF:
@@ -111,3 +131,9 @@ class TclClimate(CoordinatorEntity[TclCoordinator], ClimateEntity):
 
     async def async_set_fan_mode(self, fan_mode: str) -> None:
         await self.coordinator.async_apply(fan=fan_mode)
+
+    async def async_set_swing_mode(self, swing_mode: str) -> None:
+        await self.coordinator.async_apply(
+            vswing=swing_mode in (SWING_VERTICAL, SWING_BOTH),
+            hswing=swing_mode in (SWING_HORIZONTAL, SWING_BOTH),
+        )

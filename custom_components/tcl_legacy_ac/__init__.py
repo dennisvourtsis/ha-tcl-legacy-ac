@@ -13,7 +13,7 @@ from .api import AcState, TclError, TclLegacyAc
 from .const import DEFAULT_SCAN_INTERVAL, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
-PLATFORMS = [Platform.CLIMATE]
+PLATFORMS = [Platform.CLIMATE, Platform.SWITCH]
 
 
 class TclCoordinator(DataUpdateCoordinator[AcState]):
